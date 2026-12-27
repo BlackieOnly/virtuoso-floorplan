@@ -267,7 +267,7 @@ class Handler(SimpleHTTPRequestHandler):
         return name in {"127.0.0.1", "localhost"} and (port == "" or port.isdigit())
 
     def _rules_path(self, lang=None):
-        if lang in {"zh", "en"}:
+        if lang in {"zh", "zh-TW", "en"}:
             return self.server.work_dir / f"agent-rules.{lang}.md"
         return self.server.work_dir / "agent-rules.md"
 
@@ -299,7 +299,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/rules":
             qs = parse_qs(parsed.query)
             raw_lang = (qs.get("lang") or [""])[0].strip().lower()
-            lang = raw_lang if raw_lang in {"zh", "en"} else None
+            lang = {"zh": "zh", "zh-tw": "zh-TW", "en": "en"}.get(raw_lang)
             rp = self._rules_path(lang)
             legacy = self._rules_path(None)
             # For zh (or unspecified), fall back to legacy agent-rules.md if agent-rules.zh.md doesn't exist yet
@@ -340,7 +340,7 @@ class Handler(SimpleHTTPRequestHandler):
                 rules = payload.get("rules")
                 require(isinstance(rules, str), "rules must be a string")
                 raw_lang = str(payload.get("lang") or "").strip().lower()
-                lang = raw_lang if raw_lang in {"zh", "en"} else None
+                lang = {"zh": "zh", "zh-tw": "zh-TW", "en": "en"}.get(raw_lang)
                 rp = self._rules_path(lang)
                 tmp = rp.with_suffix(".md.tmp")
                 tmp.write_text(rules.replace("\r\n", "\n"), encoding="utf-8", newline="\n")

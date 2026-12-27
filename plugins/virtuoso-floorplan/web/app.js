@@ -1238,12 +1238,12 @@
     $("cancelReq").hidden=!chat.pending;
   }
   // ---- Editable Bilingual Agent General Rules (per-language: agent-rules.zh.md / agent-rules.en.md) ----
-  const customRulesByLang={zh:null,en:null};
-  const rulesFromWorkspaceByLang={zh:false,en:false};
-  const rulesFileByLang={zh:"agent-rules.zh.md",en:"agent-rules.en.md"};
+  const customRulesByLang={zh:null,"zh-TW":null,en:null};
+  const rulesFromWorkspaceByLang={zh:false,"zh-TW":false,en:false};
+  const rulesFileByLang={zh:"agent-rules.zh.md","zh-TW":"agent-rules.zh-TW.md",en:"agent-rules.en.md"};
   const curLang=()=>I?I.lang():"zh";
   const rulesStorageKey=code=>(I?I.RULES_KEY:"virtuoso-floorplan:agent-rules")+":"+data.revision+":"+code;
-  for(const code of ["zh","en"]) {
+  for(const code of ["zh","zh-TW","en"]) {
     try {
       const localSaved=localStorage.getItem(rulesStorageKey(code));
       if(localSaved && localSaved.trim())customRulesByLang[code]=localSaved;
@@ -1519,7 +1519,7 @@
 
   if($("toggleLang"))$("toggleLang").onclick=()=>{
     if(!I)return;
-    I.setLang(I.lang()==="en"?"zh":"en");
+    I.setLang(I.lang()==="zh"?"zh-TW":I.lang()==="zh-TW"?"en":"zh");
   };
   if(I) I.onChange(()=>{
     applyStaticI18n();
@@ -1539,6 +1539,7 @@
 
   applyStaticI18n();
   loadRulesFromServer("zh");
+  loadRulesFromServer("zh-TW");
   loadRulesFromServer("en");
   const path=new URLSearchParams(location.hash.slice(1)).get("instance") || "";
   const entry=all.get(path);
