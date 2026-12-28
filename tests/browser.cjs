@@ -198,8 +198,25 @@ async function main() {
     await page.locator("#rulesModal").waitFor({ state: "hidden" });
     assert.equal(fs.readFileSync(path.join(work, "agent-rules.zh.md"), "utf8"), customZhRules);
 
-    // 10. Verify v1.4.0 live bilingual UI toggle (中文 <-> EN) immediately switches General Rules to English
-    //     even after custom Chinese rules were saved, and persists English rules separately!
+    // 10. Verify live trilingual UI toggle (zh -> zh-TW -> en -> zh) immediately switches General Rules per language
+    //     even after custom Simplified Chinese rules were saved, and persists each language's rules separately!
+    await page.locator("#toggleLang").click();
+    assert.equal(await page.locator("#brandText").innerText(), "版圖繪製");
+    assert.equal(await page.locator("#openRules").innerText(), "Agent 規則");
+    await page.locator("#openRules").click();
+    await page.locator("#rulesModal").waitFor({ state: "visible" });
+    const defaultZhTwRules = await page.locator("#rulesEditor").inputValue();
+    assert.match(defaultZhTwRules, /版圖協作通則/);
+    assert.ok(!defaultZhTwRules.includes("自定义中文规则"), "zh-TW mode must not show custom Simplified Chinese rules");
+    const customZhTwRules = defaultZhTwRules + "\n8. 自訂繁中規則：M4 優先水平走線。";
+    await page.locator("#rulesEditor").fill(customZhTwRules);
+    await page.locator("#rulesSave").click();
+    await page.locator("#rulesStatus").filter({ hasText: /agent-rules\.zh-TW\.md/ }).waitFor();
+    await page.locator("#rulesClose").click();
+    await page.locator("#rulesModal").waitFor({ state: "hidden" });
+    assert.equal(fs.readFileSync(path.join(work, "agent-rules.zh-TW.md"), "utf8"), customZhTwRules);
+
+    // Cycle zh-TW -> en
     await page.locator("#toggleLang").click();
     assert.equal(await page.locator("#brandText").innerText(), "Floorplan");
     assert.equal(await page.locator("#openRules").innerText(), "Agent Rules");

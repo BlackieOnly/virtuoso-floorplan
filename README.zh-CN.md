@@ -3,7 +3,7 @@
 # Virtuoso Floorplan `v1.4.1`
 
 > 来自 **清华大学潘思宁课题组（Sining Pan Group, Tsinghua University / THU PSN Group）**  
-> **中/英双语支持**：点击页面右上角 **English | 简体中文** 可切换 README 语言；打开网页工作台后，点击右上角 **`EN / 中文`** 按钮可实时切换界面与 Agent 一般规则语言。
+> **多语言文档与界面**：点击页面右上角 **English | 简体中文** 可切换 README 语言；打开网页工作台后，点击右上角语言切换按钮可在 **简体中文 → 繁體中文（`zh-TW`）→ English** 之间实时循环切换界面与对应语言的 Agent 一般规则。
 
 一个**开箱即用、零第三方桥接依赖**的模拟与混合信号 IC **AI 协作版图工作台插件**（兼容 **Codex**、**Antigravity / Gemini**、**Claude Code** 及通用 CLI Agent）。内置**零端口、零 LSF/Slurm 额外计算槽位**的原生 Virtuoso CIW 邮箱通道（`fp_link`），在目标 CIW 执行一行 `load(...)` 即可连通。选定 Cadence Virtuoso 中的目标 `lib/TOP` 后，**默认先在同库创建受控工作副本（原件严格只读）**，再生成分层浏览器工作台：左侧浏览层次、中央手摆单指/多单元阵列与查看多层布线、右侧与电路原理图双向联动。
 
@@ -135,6 +135,7 @@ python scripts/bridge.py --work workspaces/demo serve --open
 ## 连接自己的设计
 
 - **新手/日常使用（对话框怎么下指令、怎么连 Virtuoso Bridge、四个按钮怎么配合）**：看 [完整用户操作手册](docs/USER_MANUAL.md)
+- **进阶「版图补充规则」附加提示词（模拟 & 数字通用增强）**：[docs/SUPPLEMENTARY_AGENT_RULES.md](docs/SUPPLEMENTARY_AGENT_RULES.md) | [English (docs/SUPPLEMENTARY_AGENT_RULES.en.md)](docs/SUPPLEMENTARY_AGENT_RULES.en.md) — 打开工作台右上角 **Agent 规则** 弹窗，将这份补充提示词直接**粘贴在内置 7 条一般提示词之后**并保存，可进一步强化端子命中、供电单连通与匹配自检。
 - **CLI 参数、工艺 `profile.json` 与脚本接口参考**：看 [连接、工艺与全流程手册](plugins/virtuoso-floorplan/GUIDE.md)
 - **AI Agent 执行规范**：看 [Agent 协作技能](plugins/virtuoso-floorplan/skills/virtuoso-floorplan/SKILL.md)
 
@@ -158,4 +159,5 @@ node tests/browser.cjs
 ## 许可证与免责声明（License & Disclaimer）
 
 - 本项目由 **清华大学潘思宁课题组（Sining Pan Group, Tsinghua University）** 开源，基于 **[MIT License](LICENSE)** 发布。
+- **联系方式**：潘思宁（Sining Pan，`psn@tsinghua.edu.cn`）、王海宇（Haiyu Wang，`why23@mails.tsinghua.edu.cn`）。
 - 本项目为独立开源社区工具，与 Cadence Design Systems（Virtuoso）及 Siemens EDA（Calibre）无任何官方隶属或商业授权关系；仓库内不包含任何商业 EDA 软件、PDK 工艺文件或闭源电路设计。

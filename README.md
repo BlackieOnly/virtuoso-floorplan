@@ -3,7 +3,7 @@
 # Virtuoso Floorplan `v1.4.1`
 
 > Developed by **Sining Pan Group, Tsinghua University (THU PSN Group)**  
-> **Bilingual Docs & UI**: Click **English | 简体中文** in the top-right corner to switch README language; inside the browser workbench, click **`EN / 中文`** in the top-right header to toggle the UI and Agent General Rules language live.
+> **Multilingual Docs & UI**: Click **English | 简体中文** in the top-right corner to switch README language; inside the browser workbench, click the top-right language toggle to cycle live between **Simplified Chinese (`zh`) → Traditional Chinese (`zh-TW`) → English (`en`)** along with per-language Agent General Rules.
 
 An **out-of-the-box, zero-external-bridge** **AI-collaborative analog & mixed-signal IC floorplanning workbench plugin** for Cadence Virtuoso (compatible with **Codex**, **Antigravity / Gemini**, **Claude Code**, and general CLI coding agents). It ships with a built-in **zero-port, zero-LSF/Slurm-slot** Virtuoso CIW mailbox link (`fp_link`)—just paste a single `load(...)` line in your target CIW to connect.
 
@@ -137,6 +137,7 @@ python scripts/bridge.py --work workspaces/demo serve --open
 ## Documentation
 
 - **User Manual (prompts, CIW connection, workbench controls, 4 workflow buttons & FAQ)**: [docs/USER_MANUAL.en.md](docs/USER_MANUAL.en.md) | [中文手册 (docs/USER_MANUAL.md)](docs/USER_MANUAL.md)
+- **Supplementary Layout Rules (Appended Prompt for Analog & Digital IC)**: [docs/SUPPLEMENTARY_AGENT_RULES.en.md](docs/SUPPLEMENTARY_AGENT_RULES.en.md) | [中文补充规则 (docs/SUPPLEMENTARY_AGENT_RULES.md)](docs/SUPPLEMENTARY_AGENT_RULES.md) — open **Agent Rules** in the workbench top-right header and paste this supplementary prompt **after** the 7 built-in General Rules for stricter pin-landing, power connectivity, and matching checks.
 - **CLI Reference, PDK `profile.json` & Scripting Guide**: [plugins/virtuoso-floorplan/GUIDE.md](plugins/virtuoso-floorplan/GUIDE.md)
 - **AI Agent Execution Specification**: [plugins/virtuoso-floorplan/skills/virtuoso-floorplan/SKILL.md](plugins/virtuoso-floorplan/skills/virtuoso-floorplan/SKILL.md)
 
@@ -160,4 +161,5 @@ node tests/browser.cjs
 ## License & Disclaimer
 
 - Open-sourced by **Sining Pan Group, Tsinghua University (THU PSN Group)** under the **[MIT License](LICENSE)**.
+- **Contact**: Sining Pan (`psn@tsinghua.edu.cn`), Haiyu Wang (`why23@mails.tsinghua.edu.cn`).
 - This project is an independent open-source community tool and is not affiliated with or endorsed by Cadence Design Systems (Virtuoso) or Siemens EDA (Calibre). No commercial EDA binaries, PDK files, or proprietary circuit designs are included in this repository.
