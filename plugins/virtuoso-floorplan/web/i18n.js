@@ -9,11 +9,12 @@ globalThis.FloorplanI18n = (() => {
   function detectLang() {
     try {
       const q = new URLSearchParams(location.search).get("lang");
-      if (q === "en" || q === "zh") return q;
+      if (q === "en" || q === "zh" || q === "zh-TW") return q;
+      if (/^zh-(TW|HK|MO)/i.test(q || "")) return "zh-TW";
     } catch {}
     try {
       const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "en" || saved === "zh") return saved;
+      if (saved === "en" || saved === "zh" || saved === "zh-TW") return saved;
     } catch {}
     return "zh";
   }
@@ -26,8 +27,8 @@ globalThis.FloorplanI18n = (() => {
       toggleTree: "层次树",
       agentRulesBtn: "Agent 规则",
       agentRulesTitle: "查看 / 编辑 Agent 一般性工作规则",
-      langBtn: "EN",
-      langTitle: "Switch UI to English",
+      langBtn: "繁",
+      langTitle: "切換介面為繁體中文",
       savedDraft: "本机草图",
       savedRestored: "已恢复本机草图",
       savedSession: "当前会话草图",
@@ -239,6 +240,226 @@ globalThis.FloorplanI18n = (() => {
         "6. 差分线尽量同层、同宽、同过孔数，兼顾回流和两侧耦合。直线换层时，上下层同轴且线宽尽量一致，双孔中心连线沿走线方向（横线横排、竖线竖排），避免落脚金属横向凸出。直角换层沿可容纳孔阵的一条线腿排孔，两边外缘收齐成 L；保留真实支路，不能为收边牺牲包围或连通。宽线只在同网、明确需要连接的相邻层合法交叠区内铺足冗余孔；工艺或邻线限制时列出例外。旋转或镜像后复核端口，移动器件后重查连线。",
         "",
         "7. 回填布线及写回前，对同版坐标和布线做递归预检。先核对标定、层级、金属、过孔和端口覆盖，再查短路、间距、极板、断网和悬空。空检查或漏检不能报通过。写回后回读对照，遵守集群限额，按配置签核。报告改动、检查范围、原始结果和未验证项。本地预检不能替代签核。"
+      ].join("\n")
+    },
+    "zh-TW": {
+      brand: "版圖繪製",
+      toggleTree: "階層樹",
+      agentRulesBtn: "Agent 規則",
+      agentRulesTitle: "檢視 / 編輯 Agent 一般性工作規則",
+      langBtn: "EN",
+      langTitle: "Switch UI to English",
+      savedDraft: "本機草稿",
+      savedRestored: "已還原本機草稿",
+      savedSession: "目前工作階段草稿",
+      savedOk: "已儲存到本機",
+      savedNoStorage: "目前工作階段草稿 · 儲存不可用",
+      sideTitle: "實例階層",
+      mastersCount: "{n} 種 master",
+      searchPlaceholder: "搜尋實例或模組",
+      searchAria: "搜尋實例或模組",
+      treeAria: "設計階層",
+      sourceDate: "匯入日期 · {date}",
+      guidanceLabel: "本輪建議 / 要求",
+      guidanceSub: "選填 · 重複使用於右側全部協作按鈕",
+      guidancePlaceholder: "例如：保留差分對交叉排列並把 dummy 放兩端；或：M2/M3 對稱佈線並加雙重護環；或：反向匯入已有版圖",
+      autoFloorplan: "Auto Floorplan",
+      autoRouting: "Auto Routing",
+      reverseImport: "反向匯入版圖",
+      reverseOpt: "含護環與金屬連線",
+      reverseOptTitle: "反向匯入已有 OA 版圖時同時擷取 Guard Ring、金屬連線與過孔",
+      generateOa: "產生 Virtuoso 版圖",
+      reviewOpt: "獨立 Agent 複核網頁與實版",
+      reviewOptTitle: "勾選後，產生前後觸發獨立 Agent 複核網頁版圖與實際 OA/GDS 版圖",
+      cancelReq: "取消請求",
+      metricLayer: "目前階層",
+      metricBoxPlan: "規劃外框",
+      metricBoxStd: "標準單元實測外框",
+      metricArea: "面積",
+      metricCount: "目前層佈局區塊",
+      drawingTitleDefault: "佈局畫布",
+      drawingTitleHard: "標準單元內部 · 原理圖位置示意",
+      drawingTitleShared: "共享模組佈局 · {n} 處呼叫",
+      showRouting: "顯示連線",
+      hideRouting: "隱藏連線",
+      toggleRoutingTitle: "顯示或隱藏目前層金屬連線、過孔與 Guard Ring",
+      rulerBtn: "標尺",
+      rulerBtnActive: "退出標尺",
+      rulerTitle: "K · 標尺測距（預設橫平豎直，自動吸附模組與走線邊緣，Shift 斜線，Alt 取消吸附，Shift+K 清除）",
+      clearRulers: "清標尺",
+      clearRulersTitle: "Shift+K · 清除目前層全部標尺",
+      lockBtn: "鎖定",
+      unlockBtn: "解鎖",
+      lockTitle: "L · 鎖定或解鎖所選模組（鎖定時禁止手動拖動、旋轉與 AI 重排）",
+      rotate: "旋轉",
+      rotateTitle: "R · 順時針 90°",
+      flipX: "左右鏡像",
+      flipXTitle: "Shift+R · 左右鏡像",
+      flipY: "上下鏡像",
+      flipYTitle: "Ctrl+R · 上下鏡像",
+      undo: "復原",
+      undoTitle: "U · 復原上次排列",
+      locate: "定位選區",
+      locateTitle: "放大所選佈局區塊",
+      zoomOut: "縮小",
+      fit: "符合視窗",
+      zoomIn: "放大",
+      canvasAria: "互動式佈局畫布",
+      overlapWarning: "目前層有電晶體或標籤重疊！",
+      schTitle: "電路原理圖",
+      schZoomOut: "縮小原理圖",
+      schFitTitle: "符合視窗原理圖",
+      schZoomIn: "放大原理圖",
+      schAria: "目前層原理圖",
+      schLoadFail: "原理圖底圖載入失敗",
+      schMissing: "目前層缺少對應版本的原理圖",
+      schNetStatus: "網路 {name} · 相連 {n} 個實例",
+      schSelected: "已選 {n} 個 · {names}",
+      schDefaultHint: "點一下導線檢視相連元件 · 滾輪縮放 · 拖動平移",
+      schWireAria: "導線 {name}",
+      schSymAria: "原理圖 {name}",
+      inspectInstance: "實例檢查",
+      inspectNet: "網路檢查",
+      enterLayer: "進入階層",
+      methodSummary: "尺寸估算與資料來源",
+      methodLines: [
+        "資料來自 {top}/schematic 與下層原理圖。進入模組後，畫布使用該 master 的區域性座標。編輯內部佈局會同步到它的全部呼叫；在父層移動、旋轉或鏡像某個實例時，調整的是它在該父 master 內的放置。陣列逐位展開。",
+        "各層取實際擺放的外接矩形。類比 MOS 按並聯倍數和閘極指數展開，配置為多單元的無源陣列同樣可按單元獨立移動。相同型號和單元尺寸可貼邊吸附，Alt 拖動可暫時關閉吸附。",
+        "標準單元使用實測 prBoundary。已有客製 layout 的 bBox 列在實例檢查中作參考，也可透過「反向匯入版圖」將已有 OA 版圖的金屬、過孔與護環還原到本工作台。",
+        "右側四個協作按鈕重複使用同一「本輪建議 / 要求」輸入框：Auto Floorplan 負責佈局排列，Auto Routing 負責護環與多層佈線規劃，反向匯入負責從已有 OA layout 擷取，產生 Virtuoso 版圖支援勾選「獨立 Agent 複核網頁與實版」執行雙重審核流程；頂部「Agent 規則」可隨時檢視與自訂全域通用約束。"
+      ],
+      layerShowTitle: "點選顯示 {lbl}",
+      layerHideTitle: "點選隱藏 {lbl}",
+      grCount: "{n} 圈 GuardRing",
+      tieLabelDefault: "體端直連",
+      wiresVias: "{w} 線 / {v} 過孔",
+      shortsCount: "{n} 短路",
+      wireTooltip: "{net} · {lyr} ({role}) · 寬 {w} µm",
+      grTooltip: "{id} · {label} · 網路={net}",
+      grTooltipTies: " · {n} 體端直連",
+      portTooltip: "Port {name} ({layer}) · net={net}",
+      tracingNet: "正在高亮網路 {name}（再次點選或點空白處取消）",
+      treeExpandAria: "展開或摺疊 {path}",
+      treeTooMany: "顯示前 120 個相符實例，請縮小搜尋範圍",
+      treeNoMatch: "沒有相符實例",
+      treeFingers: " 個單指",
+      treeUnits: " 個單元",
+      poseFlip: "左右鏡像 · ",
+      poseRot: "順轉 {deg}°",
+      connectedCount: "{n} 個相連實例",
+      multiSelected: "已選擇 {n} 個實例",
+      mixedAxes: "選區內同時含有橫向閘極與縱向閘極單指",
+      groupTransformNote: "以選區外框中心作整體變換",
+      srcHard: "實測標準單元外框",
+      srcSub: "子塊規劃包絡",
+      srcProbe: "零面積",
+      srcEst: "元件估算",
+      currentPose: "目前方向 · {pose}",
+      existingLayout: "已有 layout · {source} · {dims}{ref}",
+      sizeRefSuffix: "（尺寸參考）",
+      directInstPins: "{insts} 個直接實例 · {pins} 個原理圖埠",
+      axisInfo: "目前層 · W {wDir}（沿閘極指） · L {lDir}（沿源漏）",
+      dirX: "橫向",
+      dirY: "縱向",
+      overlapPairsText: "{n} 對重疊 · {examples}{more}",
+      overlapMore: " 等",
+      ancestorOverlap: "上層 {path} 有重疊",
+      hintNoRouting: "已開啟連線顯示 · 目前模組暫無佈線資料（目前工作區含 {n} 個已佈線模組，可點選 Auto Routing 或反向匯入）",
+      hintRoutingOn: "連線與 Guard Ring 已顯示 · 點選金屬線/護環/埠可雙向高亮原理圖 · 點選右下角圖例可按層過濾",
+      hintHard: "標準單元外框取自 layout，內部 MOS 按邏輯展示",
+      hintDefault: "同類貼邊吸附 · Alt 自由拖動 · Ctrl+點一下/框選 · R 順轉 · L 鎖定 · K 標尺 · U 復原 · Ctrl+E 返回上一層",
+      marqueeCount: "{n} 個",
+      marqueeCountAdd: "+{n} 個",
+      marqueeSelected: "已框選 {n} 個元件（拖動可整體移動，L 鎖定，R 旋轉，Ctrl+Shift+框選追加）",
+      marqueeEmpty: "框選區域內無元件",
+      hintRulerMode: "標尺模式（K）· 預設橫平豎直 · 自動吸附模組/走線邊緣 · Shift 自由斜線 · Alt 取消吸附 · Esc 退出 · Shift+K 清除",
+      rulerMeasured: "標尺測距：{text}（繼續點一下可再畫，Shift+K 清除全部）",
+      rulerCleared: "已清除目前層全部標尺",
+      lockedBadge: "已鎖定 · 按 L 解鎖（禁止手動移動與 AI 重排）",
+      lockedMsgLocked: "已鎖定 {n} 個模組（按 L 解鎖）",
+      lockedMsgUnlocked: "已解鎖 {n} 個模組",
+      lockedNoDrag: "已鎖定模組不可拖動或變換，請先按 L 解鎖",
+      ansLockedKeep: "協作結果試圖移動已鎖定模組（{names}），已攔截並保留原位。",
+      stackedCycleMsg: "已切換重疊元件（{idx}/{total}）：{name} · 繼續點選迴圈切換",
+      arrayModalTitle: "選擇陣列成員進入 · {name}",
+      arrayModalMeta: "{master} · 共 {n} 個成員 · 共享 {uses} 次呼叫",
+      arrayModalDesc: "進入任意成員後編輯內部版圖將同步到全部 {uses} 處呼叫；僅在父層移動某個成員時隻影響該位。",
+      arrayEnterHint: "雙擊原理圖陣列符號可彈出成員列表選擇進入",
+      arrayBusWarnTag: "⚠ 匯流排待確認",
+      stopReasonPrefix: "未下鑽診斷 · ",
+      stopMissingLib: "缺少引用庫（{lib} 未對映或不可訪問）",
+      stopMissingCell: "庫 {lib} 中未找到單元 {cell}",
+      stopMissingSch: "缺少 schematic 檢視（已有檢視：{views}）",
+      stopOpenFailed: "無法開啟 schematic 檢視",
+      busWarnSummary: "⚠ 未完全展開的匯流排埠：{items}",
+      undoneMsg: "已復原上一次排列",
+      // Chat statuses
+      actFloorplan: "Floorplan 佈局",
+      actRouting: "Auto Routing 佈線",
+      actReverse: "反向匯入已有版圖",
+      actGenerateOa: "產生 Virtuoso 版圖",
+      actDefault: "協作請求",
+      actWithReview: "（含獨立 Agent 複核）",
+      chatReqFail: "請求失敗 · {status}",
+      chatCancelled: "請求已取消",
+      chatThinking: "{agent} 正在處理 {label}…",
+      chatQueued: "已排隊（{label}）· 等待目前聊天接收",
+      chatNotFound: "服務中已找不到此請求，可重新提交",
+      chatReconnecting: "協作服務連線中 · 正在重試",
+      chatResuming: "正在還原協作請求…",
+      chatNeedServer: "協作版需要本機服務，請使用 serve 輸出的本機地址。",
+      chatSubmitting: "正在提交 {label}…",
+      chatCancelling: "正在取消請求…",
+      // Answer apply feedback
+      ansExpiredDesign: "設計版本已變化，本次結果已過期。",
+      ansExpiredLayout: "佈局已更新，本次結果已過期。可用目前草稿重新提交。",
+      ansBadFormat: "協作結果格式無效",
+      ansBadOrient: "結果含無效方向，已保留手動擺放。",
+      ansBadPos: "結果含無效位置，已保留手動擺放。",
+      ansOverlapKeep: "建議位置仍有電晶體或標籤交疊，已保留手動擺放。",
+      ansRoutingDone: "{agent} 已更新 {cell} 佈線 · {reason}",
+      ansReverseDone: "{agent} 已完成反向匯入 · {reason}",
+      ansOaDone: "{agent} 已完成 Virtuoso 版圖任務{revTag} · {reason}",
+      ansRevTag: "（已啟用獨立複核）",
+      ansStillOverlap: "本層仍有 {n} 對重疊，保留手動擺放。",
+      ansKeepAll: "{agent} 已複核 · 保留所有位置。",
+      ansMoved: "{agent} 已調整 {n} 個實例 · {reason}",
+      // Rules modal
+      rulesModalTitle: "Agent 一般性工作規則",
+      rulesModalDesc: "規則隨每次請求傳送。中/英文規則分別儲存在工作區 agent-rules.zh-TW.md 與 agent-rules.en.md 中，切換介面語言會自動展示對應語言版本；「恢復預設」只更新編輯框，點選「儲存規則」後生效。",
+      rulesSave: "儲存規則",
+      rulesReset: "恢復預設",
+      rulesClose: "關閉",
+      rulesSavedWorkspace: "已儲存到工作區 {file}",
+      rulesSavedLocal: "已儲存到本機瀏覽器（離線模式）",
+      rulesSaveFail: "儲存失敗：{msg}",
+      rulesResetDone: "已還原為目前語言預設規則（點選「儲存規則」寫入工作區）",
+      rulesSourceWorkspace: "來源：工作區 {file}",
+      rulesSourceDefault: "來源：內建中文預設規則（未自訂）",
+      // Kinds
+      kinds: {
+        analog: "類比核心", digital: "數位控制", bias: "共模偏置", buffer: "輸出緩衝",
+        register: "序列配置", standard: "數位標準單元", nmos: "NMOS", pmos: "PMOS",
+        cap: "工藝電容", res: "工藝電阻", idealC: "理想電容佔位", idealR: "理想電阻佔位",
+        unknown: "待校準佔位", probe: "模擬探針", module: "類比模組"
+      },
+      // Default Agent General Rules
+      defaultRules: [
+        "# 版圖協作通則",
+        "",
+        "1. 先核對本輪動作、目標階層、選區、已鎖定模組（snapshot.locked）和使用者意見，以最新快照為準。嚴禁移動或旋轉 snapshot.locked 中的硬鎖定模組（網頁端會硬攔截）；同時保留人工錨點和範圍外元件。改重複使用單元前查清受影響的全部實例。遇到衝突指出具體元件和原因。",
+        "",
+        "2. 嚴禁提前寫入或同步 Virtuoso OA layout。試排、佈線和討論只在本地工作台迭代。反向匯入只讀。僅在使用者點選「產生 Virtuoso 版圖」或明確要求寫回時，核對工作階段和目標後寫同庫受控副本。原件及其子檢視只讀。改原理圖或新增 dummy 需明確授權。通用規則本身不授予寫許可權。",
+        "",
+        "3. 先沿網表追蹤輸入、輸出、反饋、偏置和時鐘。共源、同尺寸或 matchGroups 只能提示候選。核對 G/D/S/B、極性、負載、單指 W/L、指總數和並聯倍數，區分差分對、電流鏡、共模檢測管、關斷管、MOS 電容與 dummy。證據不足時保留原位並標明疑點。",
+        "",
+        "4. 順著主訊號流分割槽，優先讓相接埠相向。按差分核心和成對訊號埠定軸，避免單側偏置拉偏。按相符比選擇交叉排列或共質心，核對重心、方向、邊緣和 dummy。共享擴散須滿足相鄰端同網及工藝貼合條件。",
+        "",
+        "5. 按井、體端和實際電源域安排護環及供電迴路。依據 PDK 和實測 PCell 預留環寬、間距、接觸排數、電源幹線與孔陣空間。確認護環閉合並接通所屬電源或地。時鐘與開關遠離高阻節點，按真實層和端子避開電容極板。",
+        "",
+        "6. 差分線儘量同層、同寬、同過孔數，兼顧迴流和兩側耦合。直線換層時，上下層同軸且線寬儘量一致，雙孔中心連線沿走線方向（橫線橫排、豎線豎排），避免落腳金屬橫向凸出。直角換層沿可容納孔陣的一條線腿排孔，兩邊外緣收齊成 L；保留真實支路，不能為收邊犧牲包圍或連通。寬線只在同網、明確需要連線的相鄰層合法交疊區內鋪足冗餘孔；工藝或鄰線限制時列出例外。旋轉或鏡像後複核埠，移動元件後重查連線。",
+        "",
+        "7. 回填佈線及寫回前，對同版座標和佈線做遞迴預檢。先核對標定、階層、金屬、過孔和埠覆蓋，再查短路、間距、極板、斷網和懸空。空檢查或漏檢不能報透過。寫回後回讀對照，遵守叢集配額，按配置籤核。報告改動、檢查範圍、原始結果和未驗證項。本地預檢不能替代簽核。"
       ].join("\n")
     },
     en: {
@@ -478,11 +699,11 @@ globalThis.FloorplanI18n = (() => {
   }
 
   function setLang(code) {
-    if (code !== "zh" && code !== "en") return;
+    if (code !== "zh" && code !== "zh-TW" && code !== "en") return;
     current = code;
     try { localStorage.setItem(LANG_KEY, code); } catch {}
     if (typeof document !== "undefined" && document.documentElement) {
-      document.documentElement.lang = code === "en" ? "en" : "zh-CN";
+      document.documentElement.lang = code === "en" ? "en" : code;
     }
     for (let i = 0; i < listeners.length; i++) {
       try { listeners[i](code); } catch {}
@@ -545,7 +766,7 @@ globalThis.FloorplanI18n = (() => {
   }
 
   if (typeof document !== "undefined" && document.documentElement) {
-    document.documentElement.lang = current === "en" ? "en" : "zh-CN";
+    document.documentElement.lang = current === "en" ? "en" : current;
   }
 
   return {
